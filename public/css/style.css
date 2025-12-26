@@ -1,0 +1,481 @@
+/*
+  ✂️ Braber Salon — Stylesheet
+  Author : [Arifur Rahman]
+  Purpose: Front-end styling for Braber Salon website (layout, colors, typography, responsive)
+  Last Updated: 2025-12-06
+*/
+
+/*
+  ┌─────────────────────────────────────────────────────────────┐
+  │  Braber Salon — Main Stylesheet                             │
+  ├─────────────────────────────────────────────────────────────┤
+  │  Project:   Braber Salon — responsive salon / beauty website│
+  │  Author:    [Arifur Rahman]                                 │
+  │  Version:   1.2.0                                            │
+  │  Updated:   2025-12-06                                       │
+  ├─────────────────────────────────────────────────────────────┤
+  │  Description:
+  │    এই ফাইলটিতে সেলুন ওয়েবসাইটের মূল স্টাইলিং রাখা আছে —
+  │    রেসপন্সিভ গ্রিড, টাইপোগ্রাফি, কালার সিস্টেম, বাটন,
+  │    ন্যাভিগেশন, হিরো সেকশন, সার্ভিস কার্ড এবং ফর্ম স্টাইল।
+  │
+  │  Conventions:
+  │    • BEM-like class naming where practical (e.g., .hero__title)
+  │    • CSS variables for main colors and spacing at :root
+  │    • Mobile-first approach (min-width media queries)
+  │
+  │  Build / Tools:
+  │    • Hand-authored CSS (no preprocessor required)
+  │    • If using a build step, place compiled output here
+  │
+  │  Notes / To-do:
+  │    • Add accessible focus styles for keyboard users
+  │    • Add print styles if needed
+  │    • Optimize hero image sizes for faster load
+  └─────────────────────────────────────────────────────────────┘
+*/
+
+:root{
+    --primary-color: #1c1a1b;
+    --secondary-color: #f0ad73;
+    --dark: #000000;
+    --white: #ffffff;
+    --bg-color: #ebe1cc;
+    --grey: #a3a3a3;
+    --sec-bg-color: #4a413d;
+    --font-family:  "Bebas Neue", sans-serif;
+}
+html{
+    scroll-behavior: smooth;
+}
+body{
+    overflow-x: hidden;
+    font-family: var(--font-family);
+}
+.container-fluid{
+    max-width: 1585px;
+}
+ul{
+    list-style: none;
+    padding-left: 0;
+}
+
+a{
+    text-decoration: none;
+}
+.btn-primary{
+    background-color: var(--secondary-color);
+    color: var(--dark);
+    padding: 12px 40px;
+    border-radius: 2px;
+    font-size: 20px;
+    transition:  0.3s ease;
+    border-color: var(--secondary-color);
+}
+.btn-primary:hover{
+    
+    color: var(--white);
+    background: var(--secondary-color);
+    border: 1px solid var(--secondary-color);
+}
+
+/* ============  Main css Start ===========
+=============== Header Section ============= */
+
+ .hero {
+     height: 110vh;
+     background: var(--primary-color);
+ }
+
+        /* Navbar default transparent */
+.navbar {
+     transition: 0.4s;
+ }
+ .navbar .nav-item .nav-link{
+    padding: 8px 20px;
+    font-size: 18px;
+ }
+.navbar .nav-item .active{
+    color: var(--secondary-color) !important;
+}
+.navbar-transparent {
+    background: transparent !important;
+}
+
+.navbar-transparent .nav-link,
+ .navbar-transparent .navbar-brand {
+    color: white !important;
+    transition: 0.4s;
+ }
+
+        /* Scrolled navbar */
+.navbar-scrolled {
+    background: var(--dark) !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.navbar-scrolled .nav-link,
+.navbar-scrolled .navbar-brand {
+    color: var(--white) !important;
+}
+
+.hero-image{
+    margin-top: 190px;
+}
+.hero-text{
+    margin-top: 350px;
+}
+.hero-text h1{
+    color: var(--white);
+    font-size: 90px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+.hero-text h6{
+    font-size: 22px;
+    color: var(--secondary-color);
+
+}
+.hero-text p{
+    color: var(--grey);
+}
+
+/* ============= header & hero section end ============= */
+
+/* =========== our story section start ============= */
+.our-story{
+    background: var(--bg-color);
+    background-image: url('/img/rtyjth-1753566488.png');
+    background-repeat: no-repeat;
+    background-size: 265px auto;
+    background-position: bottom left;
+}
+.story-container{
+    max-width: 1820px;
+}
+ .slider img {
+    width: 470px;
+    height: auto;
+    border-radius: 10px;
+  }
+  .slider {
+    margin: 50px auto;
+    width: calc(90% + 5px); /* gap adjust */
+  }
+  .slider .slick-slide {
+    margin: 0 10px; /* slide এর মাঝে gap */
+  }
+.story-text{
+    margin-top: 100px;
+}
+.story-text h1{
+
+    font-size: 65px;
+}
+.story-text h6{
+    font-size: 22px;
+    color: var(--secondary-color);
+}
+.story-text p{
+    color: var(--grey);
+}
+/* =========== our story section end ============= */
+
+/* cuts section start ============== */
+.cut-section{
+    background: var(--bg-color);
+    background-image: url('/img/k4jtg-1753566495.png');
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    background-size: 300px auto;
+}
+.cut-image img{
+    border-radius: 10px;
+}
+.price-list{
+    margin-left: 40px;
+}
+.price-head h6{
+    font-size: 22px;
+    color: var(--secondary-color);
+}
+.price-head h1{
+    font-size: 65px;
+}
+.price-item{
+    border-bottom: 1px solid #adadad;
+}
+.price-text p{
+    color: grey;
+}
+/* cuts section end ============== */
+
+/* about us section staart=============== */
+.about-us{
+    background: var(--sec-bg-color);
+    padding: 150px 0;
+    background-image: url('/img/3j5nyh-1753566497.png') ;
+    background-repeat: no-repeat;
+    background-size: 300px auto;
+    background-position: bottom right;
+}
+.about-image img{
+    border-radius: 10px;
+}
+.about-image{
+    position: relative;
+}
+.about-exp{
+    background: #fca95c;
+   width: 250px;
+   padding: 30px 20px;
+    border-radius: 10px;
+    position: absolute;
+    bottom: -60px;
+    left: 50px;
+}
+.about-exp h1{
+    font-size: 90px;
+    text-align: center;
+    color: #000000;
+}
+.about-exp p{
+    text-align: center;
+    color: #000000;
+    font-size: 20px;
+}
+
+.about-text{
+    margin-top: 200px;
+}
+.about-text h6{
+    color: var(--secondary-color);
+    font-size: 22px;
+}
+.about-text h1{
+    font-size: 65px;
+    color: var(--white);
+}
+.about-text p{
+    color: var(--grey);
+    line-height: 1.9em;
+}
+/* about us section end=============== */
+
+/* ======== service section start ============ */
+.service-section{
+    background: var(--sec-bg-color);
+}
+.service-item img{
+    width: 67px;
+    margin-bottom: 15px;
+}
+.service-item{
+    padding: 40px 30px;
+    color: var(--white);
+    border: 1px solid var(--secondary-color);
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    border-radius: 5px;
+}
+    
+/* ======== service section end ============ */
+
+/* ============ expert section start ============= */
+.exper-section{
+    padding: 150px 0;
+    background-image: url('/img/k24tg-1753566502.png');
+    background-repeat: no-repeat;
+    background-size: 400px auto;
+    background-position: bottom left;
+}
+.expert-container{
+    max-width: 1820px;
+}
+.expert-content img{
+    border-radius: 10px;
+    position: relative;
+}
+
+
+
+.img-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.img-box img {
+   width: 340px;
+    display: block;
+    
+}
+
+/* overlay */
+.overlay {
+    position: absolute;
+    width: 340px;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    opacity: 0;
+    transition: 0.5s ease;
+}
+
+/* social icons */
+.social-icons {
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    transition: 0.5s ease;
+}
+
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: .4s;
+}
+
+/* hover effect */
+.img-box:hover .overlay {
+    opacity: 1;
+    border-radius: 10px;
+}
+
+.img-box:hover .social-icons {
+    bottom: 20px;
+}
+.img-box .social-icons a:hover {
+    background: var(--secondary-color);
+    color: var(--white);
+}
+/* ============ expert section end ============= */
+
+/* ============= Find us section start */
+.find-us{
+    background: var(--bg-color);
+    padding: 120px 0;
+   
+}
+.find-info{
+    margin-left: 50px;
+    margin-top: 100px;
+}
+.find-icon span i{
+    font-size: 30px;
+}
+/* ============= Find us section end =========== */
+
+/* ============= Transform section start ============= */
+.transform{
+    background: url('/img/ejhtb-1753566508.png') no-repeat ;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    padding: 140px 0;
+    position: relative;
+    z-index: 1;
+}
+.transform::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: -1;
+}
+.transform-info h1{
+    color: var(--white);
+    font-size: 95px;
+}
+/* ============= Transform section end ======== */
+
+/* ============ footer section start ============= */
+.footer{
+    background: var(--secondary-color);
+    padding: 80px 0;
+    color: rgb(0, 0, 0);
+}
+.footer ul li a{
+    color: var(--dark);
+}
+/* =========== footer section end ============= */
+
+/* ============ Single page start ============= */
+.explode{
+    background: var(--bg-color);
+    padding: 120px 0;
+    background-image: url('/img/k24tg-1753566502.png');
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    background-size: 300px auto;
+}
+.explode-content h1{
+    font-size: 95px;
+}
+.explode-content h6{
+    font-size: 22px;
+    color: var(--secondary-color);
+}
+
+
+.c-image{
+    width: 1286px;
+    height: 858px;
+    overflow: hidden;
+}
+.c-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s ease;
+}
+.card:hover img{
+    transform: scale(1.1);
+}
+.card-title{
+    font-size: 25px;
+    color: var(--secondary-color);
+}
+.card-body{
+    background: #f5f5f5;
+}
+/* ============ Single page end ============= */
+
+/* =========== Contact section start ========== */
+.contact-card{
+    padding: 20px 30px;
+}
+.contact{
+    background: var(--bg-color);
+}
+.contact-body{
+    background: var(--white);
+}
+.contact-body input{
+    border: none;
+    border-bottom: 1px solid var(--secondary-color);
+    border-radius: 0;
+}
+.contact-body input:focus{
+    box-shadow: none;
+    border-bottom: 2px solid var(--secondary-color);
+}
+.contact-body textarea{
+    border: none;
+    border-bottom: 1px solid var(--secondary-color);
+    border-radius: 0;
+    resize: none;
+    height: 120px;
+}
+.contact-body textarea:focus{
+    box-shadow: none;
+    border-bottom: 2px solid var(--secondary-color);
+}
+/* =========== Contact section end ========== */
